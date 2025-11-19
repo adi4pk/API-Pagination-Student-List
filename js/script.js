@@ -4,12 +4,21 @@ FSJS Project 2 - Data Pagination and Filtering
 */
 
 
-//selectors
 
-let studentList = document.querySelector(".student-list");
-let btnList = document.querySelector(".link-list");
+function loadStudents(){
 
-let numberOfElements = 5;
+   fetch('https://randomuser.me/api/?results=100')
+   .then(response => response.json())
+   .then(data => {
+      let students = data.results;      //define data.results here as students variable  
+      // populateStudents(students);
+      populateStudents(pagination(students, 3, 5));
+      return students;
+   })
+   .catch(err =>{
+      console.log(err);
+   })
+}
 
 
 
@@ -64,20 +73,22 @@ function attachButtons(perPagina){     //perPagina = nr.butoane
 
 }
 
-function loadStudents(){
 
-   fetch('https://randomuser.me/api/?results=100')
-   .then(response => response.json())
-   .then(data => {
-      let students = data.results;      //define data.results here as students variable  
-      // populateStudents(students);
-      // populateStudents(pagination(students, 3, 5));
-      return students;
-   })
-   .catch(err =>{
-      console.log(err);
-   })
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /*
